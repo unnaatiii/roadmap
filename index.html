@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pick Your Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16241f;
+    --bg-soft: #1d2e28;
+    --card: #f3ead9;
+    --card-line: #cdbe9c;
+    --accent: #e2a33d;
+    --accent-deep: #b9762a;
+    --ink: #eee7d8;
+    --ink-dim: #a9b8b0;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background: radial-gradient(circle at 20% -10%, var(--bg-soft), var(--bg) 55%);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 72px 24px 100px;
+    overflow-x:hidden;
+  }
+
+  .eyebrow{
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    text-align:center;
+    max-width: 720px;
+    line-height: 1.15;
+  }
+
+  .sub{
+    margin-top: 18px;
+    max-width: 520px;
+    text-align:center;
+    color: var(--ink-dim);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .trail{
+    width:100%;
+    max-width: 920px;
+    margin-top: 80px;
+    position: relative;
+  }
+
+  /* the connecting path */
+  .path-line{
+    position:absolute;
+    top: -46px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 46px;
+    background: repeating-linear-gradient(to bottom, var(--accent) 0 6px, transparent 6px 12px);
+  }
+
+  .start-marker{
+    position:absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+
+  .start-dot{
+    width:12px; height:12px;
+    border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(226,163,61,0.15);
+  }
+
+  .start-label{
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color: var(--ink-dim);
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 720px){
+    .cards{ grid-template-columns: 1fr; }
+    .trail{ margin-top: 64px; }
+  }
+
+  .card{
+    background: var(--card);
+    color: #2a2116;
+    border-radius: 18px;
+    padding: 38px 30px 32px;
+    position: relative;
+    border: 1px solid var(--card-line);
+    display:flex;
+    flex-direction:column;
+    min-height: 260px;
+    text-decoration:none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+
+  .card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  }
+
+  .card:focus-visible{
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .tag{
+    align-self:flex-start;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-deep);
+    color: #fff5e4;
+    margin-bottom: 20px;
+  }
+
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .card p{
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #5b4e3a;
+    flex-grow: 1;
+  }
+
+  .go{
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-deep);
+    display:flex;
+    align-items:center;
+    gap: 6px;
+  }
+
+  .go svg{
+    transition: transform 0.2s ease;
+  }
+
+  .card:hover .go svg{
+    transform: translateX(4px);
+  }
+
+  footer{
+    margin-top: 90px;
+    font-size: 13px;
+    color: var(--ink-dim);
+    text-align:center;
+    max-width: 480px;
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+  <div class="eyebrow">Start Here</div>
+  <h1>You don't need a tech background.<br>You need a path.</h1>
+  <p class="sub">Two ways to go from knowing very little to actually knowing something. Pick the pace that fits your life right now — you can always switch later.</p>
+
+  <div class="trail">
+    <div class="path-line"></div>
+    <div class="start-marker">
+      <div class="start-dot"></div>
+      <div class="start-label">You are here</div>
+    </div>
+
+    <div class="cards">
+
+      <a class="card" href="3m-roadmap.html">
+        <span class="tag">3-Month Track</span>
+        <h2>Complete Beginner Roadmap</h2>
+        <p>Zero to functional, fast. Built for someone starting with no technical background and wants the shortest reliable route to real skill.</p>
+        <span class="go">Open roadmap
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="6m-fullstack-roadmap.html">
+        <span class="tag">6-Month Track</span>
+        <h2>Deeper, Steadier Roadmap</h2>
+        <p>Same destination, more breathing room. For a more thorough grounding, with time to actually absorb things instead of rushing through them.</p>
+        <span class="go">Open roadmap
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>Not sure which one? The 3-month track assumes more daily time; the 6-month track spreads the same ground out.</footer>
+
+</body>
+</html>

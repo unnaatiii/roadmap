@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero to Full-Stack — 3 Month Roadmap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#171b26;
+  --bg-card:#1f2433;
+  --bg-card-alt:#252b3d;
+  --accent:#e8a33d;
+  --accent-dim:#8a642b;
+  --accent-soft:rgba(232,163,61,0.14);
+  --mint:#6fcf97;
+  --mint-soft:rgba(111,207,151,0.14);
+  --text:#edeae0;
+  --text-muted:#97a0b5;
+  --text-faint:#5f6780;
+  --border:#313850;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+body{padding:28px 18px 80px;}
+@media(min-width:760px){body{padding:44px 40px 100px;}}
+
+.wrap{max-width:920px;margin:0 auto;}
+
+/* ---------- HERO ---------- */
+.hero{
+  display:flex;flex-direction:column;gap:22px;
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--bg-card) 0%, #1a1f2d 100%);
+  border-radius:20px;padding:26px 22px;
+  position:relative;overflow:hidden;
+}
+@media(min-width:700px){.hero{flex-direction:row;align-items:center;justify-content:space-between;padding:34px 36px;}}
+.hero::before{
+  content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;
+  background:radial-gradient(circle,var(--accent-soft) 0%, transparent 70%);
+}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;
+  color:var(--accent);text-transform:uppercase;margin:0 0 10px;
+}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px;}
+.hero p.sub{color:var(--text-muted);margin:0;font-size:15px;line-height:1.6;max-width:480px;}
+.hero-meta{display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;flex-shrink:0;}
+
+/* chai cup meter — signature element */
+.cup-box{display:flex;flex-direction:column;align-items:center;gap:6px;}
+svg.cup{width:92px;height:104px;overflow:visible;}
+.cup-pct{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--accent);}
+.cup-label{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;}
+.steam{stroke:var(--text-faint);stroke-width:2;fill:none;stroke-linecap:round;opacity:0.55;}
+@media(prefers-reduced-motion:no-preference){
+  .steam{animation:steamRise 3.2s ease-in-out infinite;}
+  .steam.s2{animation-delay:0.6s;}
+  .steam.s3{animation-delay:1.2s;}
+}
+@keyframes steamRise{
+  0%{opacity:0;transform:translateY(4px);}
+  30%{opacity:0.6;}
+  100%{opacity:0;transform:translateY(-10px);}
+}
+
+/* ---------- STAT ROW ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0;}
+.stat{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:14px 12px;text-align:center;
+}
+.stat .num{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--text);}
+.stat .lbl{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+
+/* ---------- TABS ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:28px 0 18px;border-bottom:1px solid var(--border);padding-bottom:0;}
+.tab-btn{
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.02em;
+  background:none;border:none;color:var(--text-faint);padding:10px 14px;cursor:pointer;
+  white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
+}
+.tab-btn:hover{color:var(--text-muted);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- MONTH INTRO ---------- */
+.month-intro{margin-bottom:20px;}
+.month-intro h2{font-family:'Fraunces',serif;font-size:22px;margin:0 0 6px;font-weight:600;}
+.month-intro p{color:var(--text-muted);font-size:14px;line-height:1.6;margin:0;max-width:640px;}
+.month-hours{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);
+  background:var(--accent-soft);padding:5px 10px;border-radius:20px;
+}
+
+/* ---------- WEEK CARD ---------- */
+.week{
+  border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg-card);margin-bottom:16px;overflow:hidden;
+}
+.week-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:15px 18px;background:var(--bg-card-alt);
+}
+.week-head h3{font-family:'Fraunces',serif;font-size:16px;margin:0;font-weight:600;}
+.week-head .wk-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);}
+.week-progress-wrap{width:70px;height:5px;background:var(--border);border-radius:4px;overflow:hidden;flex-shrink:0;}
+.week-progress-bar{height:100%;background:var(--mint);border-radius:4px;transition:width .3s ease;}
+
+.topic{
+  display:flex;gap:12px;padding:14px 18px;border-top:1px solid var(--border);align-items:flex-start;
+}
+.topic.done{background:rgba(111,207,151,0.05);}
+.topic input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;width:19px;height:19px;flex-shrink:0;margin-top:2px;
+  border:1.5px solid var(--text-faint);border-radius:5px;cursor:pointer;position:relative;
+  transition:border-color .15s,background .15s;background:transparent;
+}
+.topic input[type=checkbox]:checked{background:var(--mint);border-color:var(--mint);}
+.topic input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;
+  border:solid #10261b;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.topic-body{flex:1;min-width:0;}
+.topic-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:3px;}
+.topic-title{font-size:14.5px;font-weight:500;color:var(--text);}
+.topic.done .topic-title{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--text-faint);}
+.badge{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:2px 7px;border-radius:20px;
+  border:1px solid var(--border);color:var(--text-faint);white-space:nowrap;
+}
+.badge.project{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-soft);}
+.topic-desc{font-size:13px;color:var(--text-muted);line-height:1.5;margin:2px 0 8px;}
+.watch-link{
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--accent);
+  text-decoration:none;font-weight:500;border-bottom:1px solid transparent;
+}
+.watch-link:hover{border-bottom-color:var(--accent);}
+
+/* ---------- ROADMAP (months 4-12) ---------- */
+.rm-grid{display:grid;gap:12px;}
+.rm-item{
+  display:flex;gap:12px;border:1px solid var(--border);background:var(--bg-card);
+  border-radius:12px;padding:14px 16px;align-items:flex-start;
+}
+.rm-item input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;width:19px;height:19px;flex-shrink:0;margin-top:2px;
+  border:1.5px solid var(--text-faint);border-radius:5px;cursor:pointer;position:relative;background:transparent;
+}
+.rm-item input[type=checkbox]:checked{background:var(--mint);border-color:var(--mint);}
+.rm-item input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;
+  border:solid #10261b;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.rm-item.done .rm-title{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--text-faint);}
+.rm-month{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);margin-bottom:2px;display:block;}
+.rm-title{font-size:14.5px;font-weight:500;}
+.rm-desc{font-size:13px;color:var(--text-muted);margin-top:3px;line-height:1.5;}
+
+/* ---------- HOW TO USE ---------- */
+.howto p, .howto li{color:var(--text-muted);font-size:14px;line-height:1.7;}
+.howto h3{font-family:'Fraunces',serif;font-size:17px;margin:22px 0 8px;color:var(--text);}
+.howto h3:first-child{margin-top:0;}
+.note-box{
+  border:1px solid var(--accent-dim);background:var(--accent-soft);border-radius:12px;
+  padding:14px 16px;margin:14px 0;font-size:13.5px;color:var(--text);line-height:1.6;
+}
+.note-box b{color:var(--accent);}
+
+/* ---------- FOOTER ---------- */
+.footer-row{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:18px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px;}
+.reset-btn{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);
+  background:none;border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+.reset-btn:hover{color:#e07a5f;border-color:#e07a5f;}
+.foot-note{font-size:12px;color:var(--text-faint);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Unnati's Dev Journal · Zero → Job-Ready</p>
+      <h1>3-Month Full-Stack Foundation Plan</h1>
+      <p class="sub">Every basic thing, in order — how computers &amp; the web actually work, HTML, CSS, JavaScript, Git, databases, APIs, and your first backend + React app. Built for 2–3 focused hours a day.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="cup-box">
+        <svg class="cup" viewBox="0 0 100 110">
+          <path class="steam s1" d="M38 8 Q34 2 38 -4"></path>
+          <path class="steam s2" d="M50 8 Q46 2 50 -4"></path>
+          <path class="steam s3" d="M62 8 Q58 2 62 -4"></path>
+          <defs>
+            <clipPath id="cupClip">
+              <path d="M14 14 L86 14 L80 88 Q79 98 70 98 L30 98 Q21 98 20 88 Z"></path>
+            </clipPath>
+            <linearGradient id="liquidGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#e8a33d"/>
+              <stop offset="100%" stop-color="#c97b3d"/>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#cupClip)">
+            <rect id="liquidRect" x="10" y="98" width="80" height="0" fill="url(#liquidGrad)"></rect>
+          </g>
+          <path d="M14 14 L86 14 L80 88 Q79 98 70 98 L30 98 Q21 98 20 88 Z"
+                fill="none" stroke="#5f6780" stroke-width="2.5"></path>
+          <path d="M84 26 Q100 26 100 42 Q100 58 84 56" fill="none" stroke="#5f6780" stroke-width="2.5"></path>
+        </svg>
+        <div class="cup-pct" id="cupPct">0%</div>
+        <div class="cup-label">3-month plan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="statDone">0/0</div><div class="lbl">Topics done</div></div>
+    <div class="stat"><div class="num" id="statHours">0h</div><div class="lbl">Hours logged</div></div>
+    <div class="stat"><div class="num" id="statProjects">0/0</div><div class="lbl">Projects shipped</div></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="m1">Month 1 · Foundations</button>
+    <button class="tab-btn" data-tab="m2">Month 2 · JavaScript</button>
+    <button class="tab-btn" data-tab="m3">Month 3 · Backend + React</button>
+    <button class="tab-btn" data-tab="roadmap">Year Roadmap (4–12)</button>
+    <button class="tab-btn" data-tab="howto">How to Use This</button>
+  </div>
+
+  <div id="panels"></div>
+
+  <div class="footer-row">
+    <span class="foot-note">Progress saves automatically on this device.</span>
+    <button class="reset-btn" id="resetBtn">Reset all progress</button>
+  </div>
+
+</div>
+
+<script>
+/* ============ DATA ============ */
+const MONTHS = {
+  m1: {
+    label: "Month 1",
+    title: "Foundations — How Computers, the Web & Code Work",
+    blurb: "Before touching a real project, you'll understand what a computer, the internet, and a website actually are underneath. Then HTML, CSS and Git — the non-negotiable basics every developer needs.",
+    weeks: [
+      {
+        title: "Week 1 — Computer & Internet Fundamentals",
+        topics: [
+          {id:"m1w1t1", title:"How a computer actually works (CPU, RAM, storage, OS)", hours:3, desc:"What happens inside the machine when you run a program — processor, memory, storage, and the job of an operating system.", link:"https://www.youtube.com/watch?v=6mbwJ2xhgzM", linkLabel:"Watch: How websites work (CodeWithHarry)"},
+          {id:"m1w1t2", title:"How the Internet works (IP address, DNS, ISP, client-server)", hours:3, desc:"Every device has an address, DNS turns names into addresses, and your ISP connects you to the world.", link:"https://www.youtube.com/playlist?list=PLc5rXIqickU1fJkB1vmgedDQa3QOHNPxY", linkLabel:"Watch: Computer Networks (Gate Smashers)"},
+          {id:"m1w1t3", title:"What happens when you type a URL and hit Enter", hours:3, desc:"DNS lookup → TCP/IP handshake → HTTP request → server response → browser renders the page. Learn this flow cold — it's asked in every interview.", link:"https://www.youtube.com/playlist?list=PLc5rXIqickU1fJkB1vmgedDQa3QOHNPxY", linkLabel:"Watch: Computer Networks (Gate Smashers)"},
+          {id:"m1w1t4", title:"Command Line / Terminal basics", hours:3, desc:"Navigate folders, create/delete files, run scripts — cd, ls/dir, mkdir, rm, pwd. You'll use this daily forever."},
+          {id:"m1w1t5", title:"Set up your dev environment (VS Code + extensions + Live Server)", hours:2, desc:"Install VS Code, key extensions (Prettier, Live Server), and write your first Hello World file."},
+          {id:"m1w1t6", title:"How websites are built: roles of HTML, CSS & JavaScript", hours:2, desc:"Structure vs style vs behaviour — the three-layer mental model you'll use for the rest of this roadmap.", link:"https://www.youtube.com/watch?v=6mbwJ2xhgzM", linkLabel:"Watch: Intro to Web Dev (CodeWithHarry)"}
+        ]
+      },
+      {
+        title: "Week 2 — HTML: Structure of the Web",
+        topics: [
+          {id:"m1w2t1", title:"HTML skeleton, tags, elements & attributes", hours:3, desc:"Document structure, nesting rules, and how a browser parses HTML.", link:"https://www.youtube.com/watch?v=k2DSi1zGEc8", linkLabel:"Watch: HTML Full Course (CodeWithHarry)"},
+          {id:"m1w2t2", title:"Text formatting, lists, links & images", hours:3, desc:"Headings, paragraphs, ordered/unordered lists, anchor tags, and the img tag with alt text.", link:"https://www.youtube.com/watch?v=k2DSi1zGEc8", linkLabel:"Watch: HTML Full Course (CodeWithHarry)"},
+          {id:"m1w2t3", title:"Tables & Forms (inputs, labels, buttons)", hours:4, desc:"Build real forms — text, email, radio, checkbox, select, textarea — the backbone of every signup/login page.", link:"https://www.youtube.com/watch?v=k2DSi1zGEc8", linkLabel:"Watch: HTML Full Course (CodeWithHarry)"},
+          {id:"m1w2t4", title:"Semantic HTML5 & basic accessibility", hours:3, desc:"header, nav, main, section, footer — and why alt text and labels matter for screen readers and SEO."},
+          {id:"m1w2t5", title:"Practice: rebuild 3 simple reference pages from scratch", hours:2, desc:"Pick 3 simple sites (a recipe page, a blog post, a contact page) and rebuild their structure without copying code."},
+          {id:"m1w2p", title:"Project — Personal Bio-Data / Resume Page", hours:3, project:true, desc:"A single pure-HTML page: your name, education, skills-in-progress, and contact info. No styling yet — just clean structure."}
+        ]
+      },
+      {
+        title: "Week 3 — CSS: Styling the Web",
+        topics: [
+          {id:"m1w3t1", title:"Selectors, colors, units & the box model", hours:3, desc:"Margin, border, padding, content — the box model explains 80% of layout bugs.", link:"https://www.youtube.com/playlist?list=PLwmDa-Qvqlfho2aMiGTi3FosBf-OL0Hes", linkLabel:"Watch: CSS Full Course (CodeWithHarry)"},
+          {id:"m1w3t2", title:"Flexbox layouts", hours:3, desc:"Align and distribute items in a row or column — used in almost every real layout.", link:"https://www.youtube.com/playlist?list=PLwmDa-Qvqlfho2aMiGTi3FosBf-OL0Hes", linkLabel:"Watch: CSS Full Course (CodeWithHarry)"},
+          {id:"m1w3t3", title:"CSS Grid layouts", hours:3, desc:"Two-dimensional layouts — galleries, dashboards, page-level structure.", link:"https://www.youtube.com/playlist?list=PLwmDa-Qvqlfho2aMiGTi3FosBf-OL0Hes", linkLabel:"Watch: CSS Full Course (CodeWithHarry)"},
+          {id:"m1w3t4", title:"Positioning, z-index, transitions & basic animation", hours:3, desc:"relative/absolute/fixed/sticky, stacking order, and smooth hover/transition effects."},
+          {id:"m1w3t5", title:"Responsive design & media queries (mobile-first)", hours:3, desc:"Make one page look right on a phone, tablet, and laptop using breakpoints."},
+          {id:"m1w3p", title:"Project — Fully Responsive Portfolio Landing Page", hours:3, project:true, desc:"Style your bio-data page from Week 2 into a real, responsive landing page with a nav bar, sections, and hover effects."}
+        ]
+      },
+      {
+        title: "Week 4 — Git, GitHub & the Web's Plumbing",
+        topics: [
+          {id:"m1w4t1", title:"What is version control & why every developer uses it", hours:2, desc:"The problem Git solves: tracking changes, undoing mistakes, and working without overwriting each other's work."},
+          {id:"m1w4t2", title:"Git basics: init, add, commit, status, log", hours:3, desc:"Your first local repository and your first commits.", link:"https://www.youtube.com/watch?v=apGV9Kg7ics", linkLabel:"Watch: Complete Git & GitHub Tutorial (Kunal Kushwaha)"},
+          {id:"m1w4t3", title:"Branches, merging & resolving merge conflicts", hours:3, desc:"Work on features safely without breaking your main code.", link:"https://www.youtube.com/watch?v=apGV9Kg7ics", linkLabel:"Watch: Complete Git & GitHub Tutorial (Kunal Kushwaha)"},
+          {id:"m1w4t4", title:"GitHub: remote repos, push/pull, README & .gitignore", hours:3, desc:"Put your code online, write a proper README, and start building a public developer profile.", link:"https://www.youtube.com/watch?v=apGV9Kg7ics", linkLabel:"Watch: Complete Git & GitHub Tutorial (Kunal Kushwaha)"},
+          {id:"m1w4t5", title:"Networking deep-dive: HTTP methods, status codes & headers", hours:4, desc:"GET/POST/PUT/DELETE, what 200/301/404/500 actually mean, and what a request/response header looks like — this is the vocabulary you'll need for APIs in Month 3.", link:"https://www.youtube.com/playlist?list=PLc5rXIqickU1fJkB1vmgedDQa3QOHNPxY", linkLabel:"Watch: Computer Networks (Gate Smashers)"},
+          {id:"m1w4p", title:"Project — Push & deploy your Month-1 projects", hours:3, project:true, desc:"Push your bio-data page and portfolio landing page to GitHub, then deploy both live using GitHub Pages."}
+        ]
+      }
+    ]
+  },
+  m2: {
+    label: "Month 2",
+    title: "JavaScript — Making Web Pages Think",
+    blurb: "This is the month that turns you from someone who builds static pages into someone who can write logic. Go slow on functions and closures — everything later (React, Node) is built on this.",
+    weeks: [
+      {
+        title: "Week 5 — JavaScript Basics",
+        topics: [
+          {id:"m2w1t1", title:"Variables, data types & type conversion", hours:3, desc:"let/const/var, numbers, strings, booleans, null vs undefined, and how JS converts between types.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37", linkLabel:"Watch: Chai aur JavaScript (Hitesh Choudhary)"},
+          {id:"m2w1t2", title:"Operators & conditionals (if/else, switch)", hours:3, desc:"Comparison and logical operators, and how to branch your program's logic.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37", linkLabel:"Watch: Chai aur JavaScript (Hitesh Choudhary)"},
+          {id:"m2w1t3", title:"Loops (for, while, do-while)", hours:3, desc:"Repeating actions — the base of almost every algorithm you'll ever write."},
+          {id:"m2w1t4", title:"Strings & template literals", hours:2, desc:"String methods and the backtick syntax used everywhere in modern JS."},
+          {id:"m2w1t5", title:"Practice: logic-building problems", hours:4, desc:"Solve 15–20 small logic problems using only variables, conditionals and loops."},
+          {id:"m2w1p", title:"Project — Number games (Guess the Number, FizzBuzz, Palindrome Checker)", hours:3, project:true, desc:"Three tiny console-based programs that force you to actually use conditionals and loops."}
+        ]
+      },
+      {
+        title: "Week 6 — Functions & Scope",
+        topics: [
+          {id:"m2w2t1", title:"Functions: declarations, expressions & arrow functions", hours:3, desc:"The three ways to write a function in JS, and when each is used.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37", linkLabel:"Watch: Chai aur JavaScript (Hitesh Choudhary)"},
+          {id:"m2w2t2", title:"Parameters, default values & return statements", hours:2, desc:"Passing data in and getting data out of a function correctly."},
+          {id:"m2w2t3", title:"Scope: global, local, block — and hoisting", hours:3, desc:"Where a variable is 'visible', and why hoisting causes confusing bugs for beginners."},
+          {id:"m2w2t4", title:"Closures & higher-order functions", hours:4, desc:"A function that 'remembers' its outer variables, and functions that take/return other functions — this concept shows up constantly in React later.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37", linkLabel:"Watch: Chai aur JavaScript (Hitesh Choudhary)"},
+          {id:"m2w2t5", title:"Practice: build small reusable utility functions", hours:3, desc:"Write your own isEven, capitalize, sumArray, findMax, etc. from scratch."},
+          {id:"m2w2p", title:"Project — Functions-only Calculator", hours:3, project:true, desc:"A calculator that runs in the console/terminal using only functions — no HTML yet."}
+        ]
+      },
+      {
+        title: "Week 7 — Arrays, Objects & the DOM",
+        topics: [
+          {id:"m2w3t1", title:"Arrays & array methods (map, filter, reduce, forEach)", hours:4, desc:"The methods you will use every single day as a developer.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37", linkLabel:"Watch: Chai aur JavaScript (Hitesh Choudhary)"},
+          {id:"m2w3t2", title:"Objects, nested objects & destructuring", hours:3, desc:"Storing structured data, and pulling values out cleanly with destructuring."},
+          {id:"m2w3t3", title:"DOM selection (querySelector, getElementById)", hours:3, desc:"How JavaScript reaches into an HTML page to find elements."},
+          {id:"m2w3t4", title:"DOM manipulation (innerHTML, classList, createElement)", hours:3, desc:"Changing what's on the page — adding, removing, and updating elements dynamically."},
+          {id:"m2w3t5", title:"Events (click, submit, keyboard, event listeners)", hours:2, desc:"Making a page respond to what the user does."},
+          {id:"m2w3p", title:"Project — To-Do List App (add / delete / mark complete, saved to localStorage)", hours:3, project:true, desc:"Your first real interactive app — combines arrays, objects, DOM and events."}
+        ]
+      },
+      {
+        title: "Week 8 — Async JavaScript & APIs",
+        topics: [
+          {id:"m2w4t1", title:"Callbacks & the event loop (why async matters)", hours:3, desc:"Why JavaScript doesn't 'wait' by default, and how it juggles multiple tasks."},
+          {id:"m2w4t2", title:"Promises: then / catch / finally", hours:3, desc:"A cleaner way to handle things that take time, like fetching data."},
+          {id:"m2w4t3", title:"Async/Await syntax", hours:2, desc:"Writing asynchronous code that reads like normal, top-to-bottom code."},
+          {id:"m2w4t4", title:"What is an API? REST basics, endpoints & JSON", hours:3, desc:"The concept you asked about specifically — an API is a contract that lets two programs talk. REST APIs use URLs (endpoints) and JSON to exchange data.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBGh_8p_NS-ZAh6v7HhYqHW", linkLabel:"Watch: Chai aur JavaScript Backend (Hitesh Choudhary)"},
+          {id:"m2w4t5", title:"fetch() — making GET/POST requests & handling responses", hours:3, desc:"Actually calling a real API from your browser, reading the JSON payload, and handling errors."},
+          {id:"m2w4p", title:"Project — Weather App or Quote Generator using a public API", hours:4, project:true, desc:"Fetch live data from a free public API and display it beautifully on a page you built in Month 1."}
+        ]
+      }
+    ]
+  },
+  m3: {
+    label: "Month 3",
+    title: "Databases, Your Own Backend, Real Networking & Intro React",
+    blurb: "This is where 'API', 'payload', 'network' stop being buzzwords — you'll build your own database, your own API, and call it from a real frontend. By the end you'll have shipped a full-stack capstone project.",
+    weeks: [
+      {
+        title: "Week 9 — Databases & SQL",
+        topics: [
+          {id:"m3w1t1", title:"What is a database? SQL vs NoSQL", hours:2, desc:"Why apps need persistent storage, and when to reach for a relational (SQL) vs document (NoSQL) database.", link:"https://www.youtube.com/watch?v=yE6tIle64tU", linkLabel:"Watch: SQL Full Course (CodeWithHarry)"},
+          {id:"m3w1t2", title:"Tables, rows, columns & relationships (primary/foreign keys)", hours:3, desc:"How data is organised and linked across tables — this connects directly to your DBMS college subject.", link:"https://www.youtube.com/watch?v=yE6tIle64tU", linkLabel:"Watch: SQL Full Course (CodeWithHarry)"},
+          {id:"m3w1t3", title:"CRUD with SQL: SELECT, INSERT, UPDATE, DELETE", hours:4, desc:"The four operations behind almost every app feature you'll ever build.", link:"https://www.youtube.com/watch?v=yE6tIle64tU", linkLabel:"Watch: SQL Full Course (CodeWithHarry)"},
+          {id:"m3w1t4", title:"JOINs, GROUP BY & aggregate functions", hours:4, desc:"Pulling related data from multiple tables in one query."},
+          {id:"m3w1t5", title:"Practice: design a schema for a simple blog app", hours:2, desc:"Sketch tables for users, posts and comments, with correct keys and relationships."},
+          {id:"m3w1p", title:"Project — Write 15+ SQL queries against a sample database", hours:3, project:true, desc:"Download any free sample database (e.g. a student or sales dataset) and practise querying it."}
+        ]
+      },
+      {
+        title: "Week 10 — Backend with Node.js & Express",
+        topics: [
+          {id:"m3w2t1", title:"What is Node.js & npm — running JS outside the browser", hours:2, desc:"JavaScript as a server-side language, and npm as its package manager.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBGh_8p_NS-ZAh6v7HhYqHW", linkLabel:"Watch: Chai aur JavaScript Backend (Hitesh Choudhary)"},
+          {id:"m3w2t2", title:"Your first Express server & routes", hours:3, desc:"Set up a server that listens for requests and responds — your first real backend.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoBGh_8p_NS-ZAh6v7HhYqHW", linkLabel:"Watch: Chai aur JavaScript Backend (Hitesh Choudhary)"},
+          {id:"m3w2t3", title:"Middleware, request/response objects, route & query params", hours:3, desc:"How Express processes a request step by step before sending a response."},
+          {id:"m3w2t4", title:"Understanding payload hands-on: request body, headers & status codes", hours:3, desc:"The exact things you asked to cover — inspect a real request payload and headers using Postman or your browser's dev tools."},
+          {id:"m3w2t5", title:"Connecting Express to a database (basic CRUD API)", hours:4, desc:"Wire your Week 9 SQL knowledge into an actual running server."},
+          {id:"m3w2p", title:"Project — REST API for a Notes App (GET/POST/PUT/DELETE)", hours:3, project:true, desc:"A complete backend that lets you create, read, update and delete notes — test every route in Postman."}
+        ]
+      },
+      {
+        title: "Week 11 — Networking Deep-Dive & Deployment",
+        topics: [
+          {id:"m3w3t1", title:"HTTP vs HTTPS, TCP vs UDP (conceptual)", hours:3, desc:"Why HTTPS matters for security, and the difference between reliable (TCP) and fast-but-lossy (UDP) delivery.", link:"https://www.youtube.com/playlist?list=PLc5rXIqickU1fJkB1vmgedDQa3QOHNPxY", linkLabel:"Watch: Computer Networks (Gate Smashers)"},
+          {id:"m3w3t2", title:"Client-server architecture: how frontend talks to backend", hours:3, desc:"Tie together everything from Months 1–3 into one clear end-to-end picture."},
+          {id:"m3w3t3", title:"CORS — what it is and why the errors happen", hours:2, desc:"Nearly every beginner hits a CORS error in their first API project — understand it once, calmly."},
+          {id:"m3w3t4", title:"Environment variables & keeping secrets safe", hours:2, desc:"Never hard-code passwords or API keys — use .env files correctly."},
+          {id:"m3w3t5", title:"Authentication concepts: sessions, tokens & JWT (conceptual)", hours:4, desc:"How a server 'remembers' who you are between requests — you'll implement this fully in Month 6."},
+          {id:"m3w3p", title:"Project — Deploy your Notes API backend live", hours:4, project:true, desc:"Deploy your Week 10 backend to a free host (e.g. Render or Railway) so it's accessible on the internet."}
+        ]
+      },
+      {
+        title: "Week 12 — Intro to React & Capstone Project",
+        topics: [
+          {id:"m3w4t1", title:"Why frontend frameworks? Components & JSX", hours:3, desc:"Breaking a UI into small, reusable pieces — the core idea behind React.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige", linkLabel:"Watch: Chai aur React (Hitesh Choudhary)"},
+          {id:"m3w4t2", title:"Props & component composition", hours:3, desc:"Passing data from one component into another, and building bigger UIs from small pieces.", link:"https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige", linkLabel:"Watch: Chai aur React (Hitesh Choudhary)"},
+          {id:"m3w4t3", title:"State with useState & handling forms in React", hours:3, desc:"Letting a component remember and update its own data over time."},
+          {id:"m3w4t4", title:"Side effects with useEffect & fetching data from your own API", hours:3, desc:"Connect your React frontend to the backend you deployed in Week 11."},
+          {id:"m3w4p", title:"Capstone — Full-Stack Notes App (React + your Express/SQL backend)", hours:6, project:true, desc:"The big one: a React frontend that lists, adds, edits and deletes notes by calling the real API you built and deployed yourself. This is your first proper full-stack portfolio project."}
+        ]
+      }
+    ]
+  }
+};
+
+const ROADMAP_ITEMS = [
+  {id:"rm4", month:"Month 4", title:"React in depth", desc:"React Router for multi-page apps, Context API, custom hooks, and 2 solid frontend-only projects for your portfolio."},
+  {id:"rm5", month:"Month 5", title:"MongoDB & the MERN stack", desc:"Learn Mongoose, design NoSQL schemas, and connect a full MERN (MongoDB + Express + React + Node) app end to end."},
+  {id:"rm6", month:"Month 6", title:"Authentication, security & DSA begins", desc:"Implement real JWT login/signup with password hashing, protected routes — and start a daily Data Structures & Algorithms habit (arrays, strings, recursion)."},
+  {id:"rm7", month:"Month 7", title:"Two real-world full-stack projects", desc:"Build something meaty (e.g. an e-commerce cart or a blog platform) and practise a proper Git workflow with branches and pull requests."},
+  {id:"rm8", month:"Month 8", title:"DSA continued", desc:"Sorting, searching, trees and basic graphs. Start solving problems daily on LeetCode or GeeksforGeeks."},
+  {id:"rm9", month:"Month 9", title:"TypeScript & testing", desc:"Convert a project to TypeScript, and learn testing basics with Jest / React Testing Library."},
+  {id:"rm10", month:"Month 10", title:"Portfolio & resume polish", desc:"Pick your best 2–3 projects, write short case studies, and rebuild your personal portfolio site to a professional standard."},
+  {id:"rm11", month:"Month 11", title:"Interview prep & system design basics", desc:"Medium-level DSA problems, mock interviews, and beginner system design (how a real app scales)."},
+  {id:"rm12", month:"Month 12", title:"Job hunt & continued building", desc:"Applications, interview practice, negotiation — and keep shipping small projects or open-source contributions."}
+];
+
+/* ============ STATE ============ */
+let progress = {};
+const STORAGE_KEY = "fullstack-roadmap-progress-v1";
+
+async function loadProgress(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){ progress = JSON.parse(res.value); }
+  }catch(e){ progress = {}; }
+}
+async function saveProgress(){
+  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(progress), false); }
+  catch(e){ console.error("Could not save progress", e); }
+}
+
+/* ============ RENDER ============ */
+function allTopics(){
+  let list = [];
+  Object.values(MONTHS).forEach(m=>{
+    m.weeks.forEach(w=> w.topics.forEach(t=> list.push(t)));
+  });
+  return list;
+}
+
+function renderMonthPanel(key){
+  const m = MONTHS[key];
+  const totalHours = m.weeks.reduce((s,w)=> s + w.topics.reduce((s2,t)=> s2+t.hours,0), 0);
+  let html = `<div class="month-intro">
+    <h2>${m.title}</h2>
+    <p>${m.blurb}</p>
+    <span class="month-hours">~${totalHours}h total · ~2–3h/day</span>
+  </div>`;
+
+  m.weeks.forEach((w, wi)=>{
+    const ids = w.topics.map(t=>t.id);
+    const doneCount = ids.filter(id=>progress[id]).length;
+    const pct = Math.round((doneCount/ids.length)*100);
+    html += `<div class="week">
+      <div class="week-head">
+        <div>
+          <h3>${w.title}</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="wk-tag">${doneCount}/${ids.length}</span>
+          <div class="week-progress-wrap"><div class="week-progress-bar" style="width:${pct}%"></div></div>
+        </div>
+      </div>`;
+    w.topics.forEach(t=>{
+      const done = !!progress[t.id];
+      html += `<div class="topic ${done?'done':''}">
+        <input type="checkbox" data-id="${t.id}" ${done?'checked':''}>
+        <div class="topic-body">
+          <div class="topic-top">
+            <span class="topic-title">${t.title}</span>
+            <span class="badge">${t.hours}h</span>
+            ${t.project? '<span class="badge project">Build a project</span>' : ''}
+          </div>
+          <p class="topic-desc">${t.desc}</p>
+          ${t.link? `<a class="watch-link" href="${t.link}" target="_blank" rel="noopener">▶ ${t.linkLabel}</a>` : ''}
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  return html;
+}
+
+function renderRoadmapPanel(){
+  let html = `<div class="month-intro">
+    <h2>The Bigger Picture — Months 4 to 12</h2>
+    <p>Once your foundation (above) is solid, this is the lighter, month-by-month roadmap that takes you from "knows the basics" to full-stack, job-ready developer. Check off each month as you complete it.</p>
+  </div>
+  <div class="note-box"><b>How your BCA (AI/ML) subjects plug in:</b> DBMS lines up directly with Week 9 and Month 5; Programming Fundamentals/OOP reinforces Month 2 and the DSA track in Months 6–8; and your AI/ML specialization becomes a real differentiator once you can wrap a model behind the APIs you'll learn to build here — that combination (full-stack + AI/ML) is rare and valuable in the job market.</div>
+  <div class="rm-grid">`;
+  ROADMAP_ITEMS.forEach(r=>{
+    const done = !!progress[r.id];
+    html += `<div class="rm-item ${done?'done':''}">
+      <input type="checkbox" data-id="${r.id}" ${done?'checked':''}>
+      <div>
+        <span class="rm-month">${r.month}</span>
+        <div class="rm-title">${r.title}</div>
+        <div class="rm-desc">${r.desc}</div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderHowTo(){
+  return `<div class="howto">
+    <h3>Daily rhythm</h3>
+    <p>Pick a fixed 2–3 hour slot every day (same time if possible — right after class works well) and stick to it. Split it roughly as: 40% watching/reading, 60% typing code yourself. Never just watch — pause the video and type along.</p>
+    <h3>Weekly rhythm</h3>
+    <p>Each week above ends in a project. Don't skip it, even a rough version — projects are what actually cement a concept and what you'll show in interviews later. On your last day of the week, do a 20-minute review: re-read your notes and re-run your project from memory.</p>
+    <h3>Staying consistent</h3>
+    <ul>
+      <li>Check off each topic the moment you finish it — watching this cup fill up is a real motivator.</li>
+      <li>If you miss a day, don't try to "catch up" by doubling up — just resume the next topic. Consistency beats intensity.</li>
+      <li>Keep a small folder or GitHub repo per month (month-1-foundations, month-2-js, etc.) so your progress is visible to you and to recruiters later.</li>
+      <li>Revisit the Month 1 networking topics again in Month 3, Week 11 — they'll make far more sense once you've built something real.</li>
+    </ul>
+    <h3>About the video links</h3>
+    <p>Every link goes to a free, well-regarded Indian creator (CodeWithHarry, Hitesh Choudhary/Chai aur Code, Kunal Kushwaha, Apna College, Gate Smashers). You don't have to watch every single video top to bottom — use them as your primary teacher, and Google/ChatGPT-style tools as your secondary teacher when something isn't clicking.</p>
+    <div class="note-box"><b>One-year context:</b> this page covers Months 1–3 in full detail because that's what you asked for and it's the highest-leverage stretch — the basics compound into everything else. The "Year Roadmap" tab gives you the lighter Month 4–12 plan so you always know what's next.</div>
+  </div>`;
+}
+
+function renderAll(){
+  document.getElementById('panels').innerHTML = `
+    <div class="panel active" id="panel-m1">${renderMonthPanel('m1')}</div>
+    <div class="panel" id="panel-m2">${renderMonthPanel('m2')}</div>
+    <div class="panel" id="panel-m3">${renderMonthPanel('m3')}</div>
+    <div class="panel" id="panel-roadmap">${renderRoadmapPanel()}</div>
+    <div class="panel" id="panel-howto">${renderHowTo()}</div>
+  `;
+  // re-apply active tab visibility
+  const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+  showPanel(activeTab);
+  attachCheckboxHandlers();
+  updateStats();
+}
+
+function attachCheckboxHandlers(){
+  document.querySelectorAll('input[type=checkbox][data-id]').forEach(cb=>{
+    cb.addEventListener('change', async (e)=>{
+      const id = e.target.dataset.id;
+      progress[id] = e.target.checked;
+      await saveProgress();
+      renderAll();
+    });
+  });
+}
+
+function updateStats(){
+  const topics = allTopics();
+  const total = topics.length;
+  const done = topics.filter(t=>progress[t.id]).length;
+  const pct = total? Math.round((done/total)*100) : 0;
+
+  const hoursTotal = topics.reduce((s,t)=>s+t.hours,0);
+  const hoursDone = topics.filter(t=>progress[t.id]).reduce((s,t)=>s+t.hours,0);
+
+  const projects = topics.filter(t=>t.project);
+  const projectsDone = projects.filter(t=>progress[t.id]).length;
+
+  document.getElementById('statDone').textContent = `${done}/${total}`;
+  document.getElementById('statHours').textContent = `${hoursDone}h`;
+  document.getElementById('statProjects').textContent = `${projectsDone}/${projects.length}`;
+  document.getElementById('cupPct').textContent = `${pct}%`;
+
+  // fill the cup: liquid rect grows upward from y=98
+  const maxHeight = 84; // from y=14 to y=98
+  const h = (pct/100)*maxHeight;
+  const rect = document.getElementById('liquidRect');
+  rect.setAttribute('y', 98 - h);
+  rect.setAttribute('height', h);
+}
+
+function showPanel(tabId){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+tabId).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tabId));
+}
+
+document.getElementById('tabs').addEventListener('click', (e)=>{
+  if(e.target.classList.contains('tab-btn')){
+    showPanel(e.target.dataset.tab);
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(confirm('Reset all progress on this planner? This cannot be undone.')){
+    progress = {};
+    await saveProgress();
+    renderAll();
+  }
+});
+
+/* ============ INIT ============ */
+(async function init(){
+  await loadProgress();
+  renderAll();
+})();
+</script>
+</body>
+</html>
